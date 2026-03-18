@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Me - SID:162092 - Hala Waleed Al-Alawneh</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    function validateAndSubmit(e){
+      e.preventDefault();
+      var name=document.getElementById('fullname').value.trim();
+      var email=document.getElementById('email').value.trim();
+      var country=document.getElementById('country').value;
+      var comments=document.getElementById('comments').value.trim();
+      if(!name || !email || !country || !comments){
+        alert('Please fill out all fields before submitting.');
+        return false;
+      }
+      var emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if(!emailRe.test(email)){
+        alert('Please enter a valid email.');
+        return false;
+      }
+      alert('The form has been submitted successfully. Thank you for contacting me!');
+      document.getElementById('contactForm').reset();
+      return true;
+    }
+    window.addEventListener('DOMContentLoaded',function(){
+      document.getElementById('contactForm').addEventListener('submit',validateAndSubmit);
+    });
+  </script>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="contact.html">Contact Me</a>
+    </nav>
+
+    <h2>Contact Me</h2>
+    <form id="contactForm" novalidate>
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" name="fullname">
+
+      <label for="email">Email address</label>
+      <input type="email" id="email" name="email">
+
+      <label for="country">Country</label>
+      <select id="country" name="country">
+        <option value="">-- Select country --</option>
+        <option value="JO">Jordan</option>
+        <option value="US">United States</option>
+        <option value="GB">United Kingdom</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="comments">Comments</label>
+      <textarea id="comments" name="comments" rows="6"></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</body>
+</html>
